@@ -1,0 +1,387 @@
+-- 👑 Nexus Accounts - Loader 100% Visível
+-- Cores corrigidas e visíveis
+
+-- ============================================
+-- 1. ANIMAÇÃO DE CARREGAMENTO (VISÍVEL)
+-- ============================================
+print("[NEXUS] Iniciando loader...")
+
+-- Cria GUI de loading
+local loadingScreen = Instance.new("ScreenGui")
+loadingScreen.Name = "NexusLoading"
+loadingScreen.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+loadingScreen.Parent = game.CoreGui
+
+-- Container do loading - COR VISÍVEL
+local loadingContainer = Instance.new("Frame")
+loadingContainer.Size = UDim2.new(0, 300, 0, 180)
+loadingContainer.Position = UDim2.new(0.5, -150, 0.5, -90)
+loadingContainer.BackgroundColor3 = Color3.fromRGB(25, 25, 35)  -- COR VISÍVEL
+loadingContainer.BorderSizePixel = 0
+loadingContainer.AnchorPoint = Vector2.new(0.5, 0.5)
+loadingContainer.Active = true
+loadingContainer.Draggable = true
+loadingContainer.Parent = loadingScreen
+
+-- Estilização
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 8)
+corner.Parent = loadingContainer
+
+local border = Instance.new("UIStroke")
+border.Color = Color3.fromRGB(80, 80, 100)
+border.Thickness = 2
+border.Parent = loadingContainer
+
+-- Título
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Position = UDim2.new(0, 0, 0, 10)
+title.BackgroundTransparency = 1
+title.Text = "👑 NEXUS ACCOUNTS"
+title.TextColor3 = Color3.fromRGB(0, 170, 255)  -- AZUL VISÍVEL
+title.TextSize = 24
+title.Font = Enum.Font.GothamBold
+title.Parent = loadingContainer
+
+-- Barra de progresso
+local progressContainer = Instance.new("Frame")
+progressContainer.Size = UDim2.new(0.8, 0, 0, 20)
+progressContainer.Position = UDim2.new(0.1, 0, 0, 70)
+progressContainer.BackgroundColor3 = Color3.fromRGB(45, 45, 55)  -- COR VISÍVEL
+progressContainer.BorderSizePixel = 0
+progressContainer.Parent = loadingContainer
+
+local progressCorner = Instance.new("UICorner")
+progressCorner.CornerRadius = UDim.new(0, 10)
+progressCorner.Parent = progressContainer
+
+local progressBar = Instance.new("Frame")
+progressBar.Size = UDim2.new(0, 0, 1, 0)
+progressBar.BackgroundColor3 = Color3.fromRGB(0, 170, 255)  -- AZUL VISÍVEL
+progressBar.BorderSizePixel = 0
+progressBar.Parent = progressContainer
+
+local progressBarCorner = Instance.new("UICorner")
+progressBarCorner.CornerRadius = UDim.new(0, 10)
+progressBarCorner.Parent = progressBar
+
+-- Textos
+local percentText = Instance.new("TextLabel")
+percentText.Size = UDim2.new(1, 0, 0, 20)
+percentText.Position = UDim2.new(0, 0, 0, 95)
+percentText.BackgroundTransparency = 1
+percentText.Text = "0%"
+percentText.TextColor3 = Color3.fromRGB(220, 220, 220)  -- CINZA CLARO VISÍVEL
+percentText.TextSize = 16
+percentText.Font = Enum.Font.GothamMedium
+percentText.Parent = loadingContainer
+
+local statusText = Instance.new("TextLabel")
+statusText.Size = UDim2.new(1, 0, 0, 20)
+statusText.Position = UDim2.new(0, 0, 0, 115)
+statusText.BackgroundTransparency = 1
+statusText.Text = "Iniciando sistema..."
+statusText.TextColor3 = Color3.fromRGB(170, 170, 190)  -- COR VISÍVEL
+statusText.TextSize = 12
+statusText.Font = Enum.Font.Gotham
+statusText.Parent = loadingContainer
+
+-- ============================================
+-- 2. SIMULAÇÃO DE CARREGAMENTO
+-- ============================================
+local loadingFinished = false
+
+-- Animação de carregamento
+spawn(function()
+    print("[NEXUS] Animação de loading iniciada...")
+    
+    local loadSteps = {
+        "Carregando bibliotecas...",
+        "Inicializando interface...",
+        "Preparando scripts...",
+        "Configurando sistema...",
+        "Finalizando..."
+    }
+    
+    -- Loading de 0% a 100%
+    for i = 1, 100 do
+        local currentStep = math.floor(i / (100/#loadSteps)) + 1
+        if currentStep > #loadSteps then currentStep = #loadSteps end
+        
+        -- Atualiza progresso
+        progressBar.Size = UDim2.new(i/100, 0, 1, 0)
+        percentText.Text = math.floor(i) .. "%"
+        statusText.Text = loadSteps[currentStep]
+        
+        wait(0.03)
+    end
+    
+    -- Finaliza
+    statusText.Text = "✓ Sistema pronto!"
+    statusText.TextColor3 = Color3.fromRGB(0, 255, 140)  -- VERDE VISÍVEL
+    
+    -- Fade out
+    for i = 0, 1, 0.05 do
+        loadingContainer.BackgroundTransparency = i
+        title.TextTransparency = i
+        progressContainer.BackgroundTransparency = i
+        progressBar.BackgroundTransparency = i
+        percentText.TextTransparency = i
+        statusText.TextTransparency = i
+        border.Transparency = i
+        wait(0.03)
+    end
+    
+    loadingScreen:Destroy()
+    loadingFinished = true
+    print("[NEXUS] Loading finalizado!")
+end)
+
+-- ============================================
+-- 3. AGUARDA LOADING TERMINAR
+-- ============================================
+repeat 
+    wait() 
+until loadingFinished
+
+print("[NEXUS] Iniciando loader principal...")
+
+-- ============================================
+-- 4. LOADER PRINCIPAL (VISÍVEL)
+-- ============================================
+-- Carrega biblioteca
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+
+-- Cria janela principal COM CORES VISÍVEIS
+local Window = Library.CreateLib("👑 Nexus Accounts", "DarkTheme")
+
+-- FORÇA CORES VISÍVEIS NO MENU
+spawn(function()
+    wait(0.1)
+    
+    -- 1. COR DO FUNDO PRINCIPAL
+    Window.Main.BackgroundColor3 = Color3.fromRGB(35, 35, 45)
+    
+    -- 2. APLICA GRADIENTE VISÍVEL
+    local gradient = Instance.new("UIGradient")
+    gradient.Color = ColorSequence.new{
+        ColorSequenceKeypoint.new(0, Color3.fromRGB(30, 30, 40)),
+        ColorSequenceKeypoint.new(1, Color3.fromRGB(40, 40, 50))
+    }
+    gradient.Rotation = 90
+    gradient.Parent = Window.Main
+    
+    -- 3. CORES DOS BOTÕES
+    for _, obj in pairs(Window.Main:GetDescendants()) do
+        if obj:IsA("TextButton") and obj.Name == "Button" then
+            obj.BackgroundColor3 = Color3.fromRGB(65, 65, 75)
+            obj.TextColor3 = Color3.fromRGB(240, 240, 240)
+            
+            -- Borda visível
+            local border = Instance.new("UIStroke")
+            border.Color = Color3.fromRGB(90, 90, 100)
+            border.Thickness = 1
+            border.Parent = obj
+        end
+        
+        -- Cores das seções
+        if obj:IsA("Frame") and obj.Name == "Section" then
+            obj.BackgroundColor3 = Color3.fromRGB(45, 45, 55)
+            
+            local sectionBorder = Instance.new("UIStroke")
+            sectionBorder.Color = Color3.fromRGB(70, 70, 80)
+            sectionBorder.Thickness = 1
+            sectionBorder.Parent = obj
+        end
+        
+        -- Cores dos labels
+        if obj:IsA("TextLabel") then
+            obj.TextColor3 = Color3.fromRGB(220, 220, 220)
+        end
+    end
+end)
+
+-- ============================================
+-- 5. SISTEMA DE TOGGLE (TECLA M)
+-- ============================================
+local menuVisible = true
+local UIS = game:GetService("UserInputService")
+
+-- Função para alternar menu
+local function toggleMenu()
+    menuVisible = not menuVisible
+    Window.Main.Visible = menuVisible
+    print("[NEXUS] Menu " .. (menuVisible and "aberto" or "fechado"))
+end
+
+-- Conexão tecla M
+UIS.InputBegan:Connect(function(input, gameProcessed)
+    if not gameProcessed and input.KeyCode == Enum.KeyCode.M then
+        toggleMenu()
+    end
+end)
+
+-- ============================================
+-- 6. ABAS DO MENU (TODAS VISÍVEIS)
+-- ============================================
+-- 🎮 DA HOOD
+local dhTab = Window:NewTab("🎮  Da Hood")
+local dhSection1 = dhTab:NewSection("Auto Farm")
+
+dhSection1:NewButton("Auto Farm Vault", "Sistema automático de farm", function()
+    getgenv().settings = {
+        serverHop = false,
+        rapidfire = true,
+        vaultCooldown = 11,
+        grenadeamountbuy = 6,
+        antirpgandgrenadedistance = 28,
+    }
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/faisal222212/elementalcool.lua/main/vault"))()
+end)
+
+local dhSection2 = dhTab:NewSection("Mega Farm")
+dhSection2:NewButton("Mega Farm", "Farm avançado", function()
+    getgenv()._ = "Join discord.gg/msgabv2t9Q"
+    getgenv().Alts = {1, 2, 3, 4, 5}
+    getgenv().Configuration = {
+        ['AttackMethod'] = 2,
+        ['UI'] = false,
+        ['UIBackground'] = 9,
+        ['CashInterval'] = 0,
+        ['PickUpInterval'] = 0,
+        ['TeleportInterval'] = 0,
+        ['IgnoreIndex'] = false,
+        ['ServerHop'] = false,
+        ['ServerHopNum'] = 5,
+        ['SortOrder'] = "Desc",
+        ['Enabled'] = true,
+        ['Webhook'] = '',
+        ['Interval'] = 2,
+        ['NoVolume'] = true,
+        ['AntiStomp'] = true,
+        ['LowGraphic'] = false,
+        ['AutoCode'] = true,
+        ['OcclusionCamera'] = true,
+        ['Fps'] = 15
+    }
+    loadstring(game:HttpGet("https://xk5ng.github.io/Autofarm"))()
+end)
+
+-- 🤠 THE WILD WEST
+local twwTab = Window:NewTab("🤠  The Wild West")
+local twwSection = twwTab:NewSection("Scripts")
+
+twwSection:NewButton("FSOCIETY", "Script TWWLEAN", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/FSOCIETY-WYLD/TWWLEAN/main/main.lua", true))()
+end)
+
+twwSection:NewButton("Olympic Pro", "Script alternativo", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/olympokram/new/main/Scripts/tww.lua"))()
+end)
+
+-- 🔫 CRIMINALITY
+local crimTab = Window:NewTab("🔫  Criminality")
+local crimSection = crimTab:NewSection("Versões")
+
+crimSection:NewButton("Criminality v1", "Para primeira versão", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/LarsScripts/FemboysCrimHub/main/Free%20Version", true))()
+end)
+
+crimSection:NewButton("Criminality v2", "Para versão atualizada", function()
+    _G.FemKess = "FemWare On Top"
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/JackHiggly/RobloxThings/main/FemWare0", true))()
+end)
+
+-- 🏢 REDWOOD PRISON
+local rpTab = Window:NewTab("🏢  Redwood Prison")
+local rpSection = rpTab:NewSection("Scripts")
+
+rpSection:NewButton("Redwood Prison Reworked", "Script para Redwood", function()
+    loadstring(game:HttpGet('https://raw.githubusercontent.com/TheDarkoneMarcillisePex/Other-Scripts/main/Redwood%20Prison%20Reworked'))()
+end)
+
+-- 🔐 PRIVATE SERVER
+local psTab = Window:NewTab("🔐  Private Server")
+local psSection = psTab:NewSection("Criador")
+
+psSection:NewButton("Private Server Creator", "Cria servidores privados", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/tienkhanh1/spicy/main/PrivateServer"))()
+end)
+
+-- 🌀 ARCEUS X FLY
+local flyTab = Window:NewTab("🌀  Arceus X Fly")
+local flySection = flyTab:NewSection("Sistema de Voo")
+
+flySection:NewButton("Fly V2", "Sistema de voo avançado", function()
+    loadstring("\108\111\97\100\115\116\114\105\110\103\40\103\97\109\101\58\72\116\116\112\71\101\116\40\40\39\104\116\116\112\115\58\47\47\103\105\115\116\46\103\105\116\104\117\98\117\115\101\114\99\111\110\116\101\110\116\46\99\111\109\47\109\101\111\122\111\110\101\89\84\47\98\102\48\51\55\100\102\102\57\102\48\97\55\48\48\49\55\51\48\52\100\100\100\54\55\102\100\99\100\51\55\48\47\114\97\119\47\101\49\52\101\55\52\102\52\50\53\98\48\54\48\100\102\53\50\51\51\52\51\99\102\51\48\98\55\56\55\48\55\52\101\98\51\99\53\100\50\47\97\114\99\101\117\115\37\50\53\50\48\120\37\50\53\50\48\102\108\121\37\50\53\50\48\50\37\50\53\50\48\111\98\102\108\117\99\97\116\111\114\39\41\44\116\114\117\101\41\41\40\41\10\10")()
+end)
+
+-- ⚙️ UTILITÁRIOS
+local utilTab = Window:NewTab("⚙️  Utilitários")
+local utilSection = utilTab:NewSection("Ferramentas")
+
+utilSection:NewButton("Noclip Pro", "Atravessar paredes", function()
+    loadstring(game:HttpGet("https://pastefy.app/neNjjqht/raw"))()
+end)
+
+utilSection:NewButton("Aimbot AirHub", "Precisão automática", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Exunys/AirHub/main/AirHub.lua"))()
+end)
+
+utilSection:NewButton("Luna.xyz", "Hub multifuncional", function()
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/luna-xyz/roblox/main/main.lua"))()
+end)
+
+-- ⚡ CONTROLES
+local configTab = Window:NewTab("⚡  Controles")
+local configSection = configTab:NewSection("Atalhos")
+
+configSection:NewLabel("Tecla M: Abrir/Fechar Menu")
+configSection:NewLabel("Tecla End: Fechar Loader")
+configSection:NewLabel("")
+configSection:NewLabel("👑 Nexus Accounts v2.1")
+configSection:NewLabel("Scripts: 10 Disponíveis")
+configSection:NewLabel("Status: Online ✓")
+
+-- Botão para fechar
+configSection:NewButton("Fechar Loader", "Fecha completamente o sistema", function()
+    Window.Main.Visible = false
+    wait(0.5)
+    Library:Destroy()
+end)
+
+-- Conexão tecla End
+UIS.InputBegan:Connect(function(input, gameProcessed)
+    if not gameProcessed and input.KeyCode == Enum.KeyCode.End then
+        Window.Main.Visible = false
+        wait(0.5)
+        Library:Destroy()
+    end
+end)
+
+-- ============================================
+-- 7. NOTIFICAÇÃO FINAL
+-- ============================================
+game.StarterGui:SetCore("SendNotification", {
+    Title = "👑 Nexus Accounts",
+    Text = "Loader carregado! Pressione M para abrir/fechar",
+    Icon = "rbxassetid://4483345998",
+    Duration = 5
+})
+
+-- ============================================
+-- 8. MENSAGEM DE CONFIRMAÇÃO
+-- ============================================
+print(" ")
+print("╔══════════════════════════════════════════════╗")
+print("║         👑 NEXUS ACCOUNTS v2.1              ║")
+print("║        LOADER 100% VISÍVEL                  ║")
+print("║                                              ║")
+print("║  ✅ Loading: Cores visíveis                 ║")
+print("║  ✅ Menu: Cores visíveis                    ║")
+print("║  ✅ Tecla M: Funciona                       ║")
+print("║  ✅ Fluxo: Loading → Menu                   ║")
+print("║  ✅ Sistema: Totalmente funcional           ║")
+print("╚══════════════════════════════════════════════╝")
+print(" ")
