@@ -203,15 +203,38 @@ spawn(function()
 end)
 
 -- ============================================
--- 5. SISTEMA DE TOGGLE (TECLA M)
+-- 5. SISTEMA DE TOGGLE (TECLA M) COM ANIMAÇÃO
 -- ============================================
 local menuVisible = true
 local UIS = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+
+-- Animação simples de fade
+local function animateMenu(visible)
+    local goal = {}
+    if visible then
+        goal.BackgroundTransparency = 0
+        -- Também podemos animar outros elementos se quiser
+        Window.Main.Visible = true
+    else
+        goal.BackgroundTransparency = 1
+    end
+    
+    local tweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Linear, Enum.EasingDirection.Out)
+    local tween = TweenService:Create(Window.Main, tweenInfo, goal)
+    tween:Play()
+    
+    if not visible then
+        tween.Completed:Connect(function()
+            Window.Main.Visible = false
+        end)
+    end
+end
 
 -- Função para alternar menu
 local function toggleMenu()
     menuVisible = not menuVisible
-    Window.Main.Visible = menuVisible
+    animateMenu(menuVisible)
     print("[NEXUS] Menu " .. (menuVisible and "aberto" or "fechado"))
 end
 
@@ -309,15 +332,39 @@ psSection:NewButton("Private Server Creator", "Cria servidores privados", functi
     loadstring(game:HttpGet("https://raw.githubusercontent.com/tienkhanh1/spicy/main/PrivateServer"))()
 end)
 
--- 🌀 ARCEUS X FLY
-local flyTab = Window:NewTab("🌀  Arceus X Fly")
-local flySection = flyTab:NewSection("Sistema de Voo")
+-- ⚔️ WW1 ENTRENCHED (apenas o botão OP)
+local ww1Tab = Window:NewTab("⚔️  WW1 ENTRENCHED")
+local ww1Section = ww1Tab:NewSection("Script Principal")
 
-flySection:NewButton("Fly V2", "Sistema de voo avançado", function()
-    loadstring("\108\111\97\100\115\116\114\105\110\103\40\103\97\109\101\58\72\116\116\112\71\101\116\40\40\39\104\116\116\112\115\58\47\47\103\105\115\116\46\103\105\116\104\117\98\117\115\101\114\99\111\110\116\101\110\116\46\99\111\109\47\109\101\111\122\111\110\101\89\84\47\98\102\48\51\55\100\102\102\57\102\48\97\55\48\48\49\55\51\48\52\100\100\100\54\55\102\100\99\100\51\55\48\47\114\97\119\47\101\49\52\101\55\52\102\52\50\53\98\48\54\48\100\102\53\50\51\51\52\51\99\102\51\48\98\55\56\55\48\55\52\101\98\51\99\53\100\50\47\97\114\99\101\117\115\37\50\53\50\48\120\37\50\53\50\48\102\108\121\37\50\53\50\48\50\37\50\53\50\48\111\98\102\108\117\99\97\116\111\114\39\41\44\116\114\117\101\41\41\40\41\10\10")()
+ww1Section:NewButton("WW1 Entrenched OP", "Executa o script com autenticação Luarmor", function()
+    -- 🔑 Substitua pela sua chave se necessário
+    local script_key = "";  -- Variável local para não conflitar
+    
+    -- Tenta carregar o script protegido
+    local success, result = pcall(function()
+        loadstring(game:HttpGet("https://api.luarmor.net/files/v3/loaders/34824c86db1eba5e5e39c7c2d6d7fdfe.lua"))()
+    end)
+    
+    if success then
+        print("[WW1] Script carregado com sucesso!")
+        game:GetService("StarterGui"):SetCore("SendNotification", {
+            Title = "WW1 Entrenched",
+            Text = "Script carregado!",
+            Duration = 2
+        })
+    else
+        warn("[WW1] Erro ao carregar:", result)
+        game:GetService("StarterGui"):SetCore("SendNotification", {
+            Title = "WW1 Entrenched",
+            Text = "Falha ao carregar. Verifique a chave.",
+            Duration = 3
+        })
+    end
 end)
 
--- ⚙️ UTILITÁRIOS
+-- ============================================
+-- ⚙️ UTILITÁRIOS (com Fly V2)
+-- ============================================
 local utilTab = Window:NewTab("⚙️  Utilitários")
 local utilSection = utilTab:NewSection("Ferramentas")
 
@@ -333,15 +380,20 @@ utilSection:NewButton("Luna.xyz", "Hub multifuncional", function()
     loadstring(game:HttpGet("https://raw.githubusercontent.com/luna-xyz/roblox/main/main.lua"))()
 end)
 
+-- Fly V2 movido para Utilitários
+utilSection:NewButton("Fly V2 (Arceus)", "Sistema de voo avançado", function()
+    loadstring("\108\111\97\100\115\116\114\105\110\103\40\103\97\109\101\58\72\116\116\112\71\101\116\40\40\39\104\116\116\112\115\58\47\47\103\105\115\116\46\103\105\116\104\117\98\117\115\101\114\99\111\110\116\101\110\116\46\99\111\109\47\109\101\111\122\111\110\101\89\84\47\98\102\48\51\55\100\102\102\57\102\48\97\55\48\48\49\55\51\48\52\100\100\100\54\55\102\100\99\100\51\55\48\47\114\97\119\47\101\49\52\101\55\52\102\52\50\53\98\48\54\48\100\102\53\50\51\51\52\51\99\102\51\48\98\55\56\55\48\55\52\101\98\51\99\53\100\50\47\97\114\99\101\117\115\37\50\53\50\48\120\37\50\53\50\48\102\108\121\37\50\53\50\48\50\37\50\53\50\48\111\98\102\108\117\99\97\116\111\114\39\41\44\116\114\117\101\41\41\40\41\10\10")()
+end)
+
 -- ⚡ CONTROLES
 local configTab = Window:NewTab("⚡  Controles")
 local configSection = configTab:NewSection("Atalhos")
 
-configSection:NewLabel("Tecla M: Abrir/Fechar Menu")
+configSection:NewLabel("Tecla N: Abrir/Fechar Menu (com animação)")
 configSection:NewLabel("Tecla End: Fechar Loader")
 configSection:NewLabel("")
 configSection:NewLabel("👑 Nexus Accounts v2.1")
-configSection:NewLabel("Scripts: 10 Disponíveis")
+configSection:NewLabel("Scripts: 11 Disponíveis")
 configSection:NewLabel("Status: Online ✓")
 
 -- Botão para fechar
@@ -365,7 +417,7 @@ end)
 -- ============================================
 game.StarterGui:SetCore("SendNotification", {
     Title = "👑 Nexus Accounts",
-    Text = "Loader carregado! Pressione M para abrir/fechar",
+    Text = "Loader carregado! Pressione M para abrir/fechar (com animação)",
     Icon = "rbxassetid://4483345998",
     Duration = 5
 })
@@ -380,8 +432,10 @@ print("║        LOADER 100% VISÍVEL                  ║")
 print("║                                              ║")
 print("║  ✅ Loading: Cores visíveis                 ║")
 print("║  ✅ Menu: Cores visíveis                    ║")
-print("║  ✅ Tecla M: Funciona                       ║")
+print("║  ✅ Tecla M: Toggle com animação simples     ║")
 print("║  ✅ Fluxo: Loading → Menu                   ║")
 print("║  ✅ Sistema: Totalmente funcional           ║")
+print("║  ✅ Aba Arceus removida, Fly em Utilitários ║")
+print("║  ✅ WW1 Entrenched: apenas botão OP         ║")
 print("╚══════════════════════════════════════════════╝")
 print(" ")
